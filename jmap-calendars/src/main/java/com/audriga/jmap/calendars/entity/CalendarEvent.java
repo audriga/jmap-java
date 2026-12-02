@@ -25,7 +25,7 @@ public record CalendarEvent(
         // JMAP Additions
         @Immutable @ServerSet String id,
         @Immutable @ServerSet @Nullable String baseEventId,
-        Set<String> calendarIds,
+        Map<String, Boolean> calendarIds,
         @Default("\"false\"") Boolean isDraft,
         @ServerSet Boolean isOrigin,
         Instant utcStart,

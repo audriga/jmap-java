@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
 public record ContactCard(
         // JMAP Additions
         @Immutable @ServerSet String id,
-        Set<String> addressBookIds,
+        Map<String, Boolean> addressBookIds,
         // Metadata
         String version,
         @Nullable Instant created,

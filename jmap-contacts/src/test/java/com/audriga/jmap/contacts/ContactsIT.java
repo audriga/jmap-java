@@ -64,7 +64,7 @@ class ContactsIT {
                             MethodCall.Arg.of(Map.of(
                                     "a",
                                     CalendarEvent.builder()
-                                            .calendarIds(Set.of(calId))
+                                            .calendarIds(Map.of(calId, true))
                                             .title("Event diff org!")
                                             .organizerCalendarAddress(URI.create("mailto:foo@stalwart.test"))
                                             .description("heya")
@@ -156,7 +156,7 @@ class ContactsIT {
                                     MethodCall.Arg.of(Map.of(
                                             "a",
                                             ContactCard.builder()
-                                                    .addressBookIds(Set.of(addressBookId))
+                                                    .addressBookIds(Map.of(addressBookId, true))
                                                     .build())),
                                     null,
                                     null))
