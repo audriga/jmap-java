@@ -35,6 +35,9 @@ public final class JmapAdapters {
     private JmapAdapters() {}
 
     public static void register(GsonBuilder builder) {
+        // Without this, LocalDateTime map keys like recurrenceOverrides lose their seconds.
+        builder.enableComplexMapKeySerialization();
+
         builder.registerTypeAdapterFactory(new RecordAdapterFactory())
                 .registerTypeAdapterFactory(new InlineRecordAdapterFactory())
                 .registerTypeAdapterFactory(new TypeInjectionAdapterFactory())
