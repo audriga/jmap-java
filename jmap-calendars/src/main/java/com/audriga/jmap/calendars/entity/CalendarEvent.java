@@ -71,6 +71,6 @@ public record CalendarEvent(
         LocalDateTime start,
         @Default("\"PT0S\"") DateTimePeriod duration,
         @Nullable ZoneId endTimeZone,
-        @Default("\"confirmed\"") String status,
+        @Nullable String status,
         @Inline @Singular Map<VendorExtension, JsonElement> vendorProperties)
         implements Identifiable {}
